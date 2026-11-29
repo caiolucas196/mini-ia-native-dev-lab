@@ -1,53 +1,79 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Painel de Demandas e Ações</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitor de Equipamentos & Infraestrutura</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 <div class="container">
-  <header>
-    <h1>Painel de Demandas e Ações</h1>
-    <p>Base comum do projeto de extensão: cadastro, acompanhamento e resumo de demandas.</p>
+  <header class="page-header">
+    <div class="badge">ETAPA 3 • Sistema Orientado a Eventos</div>
+    <h1>Monitor de Equipamentos & Infraestrutura</h1>
+    <p>Gestão de demandas operacionais e alertas automáticos de infraestrutura de TI.</p>
   </header>
 
-  <main>
-    <section class="card">
-      <h2>Cadastrar demanda</h2>
-      <form id="demand-form">
-        <input type="text" id="title" placeholder="Título" required>
-        <input type="text" id="category" placeholder="Categoria" required>
-        <textarea id="description" placeholder="Descrição" required></textarea>
-        <select id="status" required>
-          <option value="pendente">Pendente</option>
-          <option value="em andamento">Em andamento</option>
-          <option value="concluída">Concluída</option>
-        </select>
-        <input type="text" id="owner" placeholder="Responsável" required>
-        <input type="date" id="created_at" required>
-        <button type="submit">Salvar demanda</button>
-      </form>
-    </section>
+  <!-- CADASTRAR DEMANDA MANUAL -->
+  <section class="card">
+    <h2>Cadastrar demanda</h2>
+    <form id="demand-form">
+      <input type="text" id="title" placeholder="Título (ex: Verificar superaquecimento no Rack 02)" required />
 
-    <section class="card">
-      <h2>Resumo</h2>
-      <div id="summary-box">Carregue os dados para visualizar o resumo.</div>
-    </section>
+      <select id="category" required>
+        <option value="Servidor">Servidor</option>
+        <option value="Rede">Rede</option>
+        <option value="Energia">Energia</option>
+        <option value="Hardware">Hardware</option>
+        <option value="Manutenção Preventiva">Manutenção Preventiva</option>
+      </select>
 
-    <section class="card">
-      <h2>Demandas cadastradas</h2>
-      <button id="load-demands-btn">Carregar demandas</button>
-      <div id="status-box">Aguardando carregamento...</div>
-      <ul id="demand-list"></ul>
-    </section>
-  </main>
+      <textarea id="description" rows="3" placeholder="Descrição técnica da demanda..." required></textarea>
 
-  <footer>
-    <p>ETAPA 2 - Plano de Ação em Prática</p>
+      <select id="status" required>
+        <option value="pendente">Pendente</option>
+        <option value="em andamento">Em andamento</option>
+        <option value="concluída">Concluída</option>
+      </select>
+
+      <input type="text" id="owner" placeholder="Responsável (ex: Caio)" required />
+
+      <input type="date" id="created_at" required />
+
+      <button type="submit" class="btn-primary">Salvar demanda</button>
+    </form>
+  </section>
+
+  <!-- PAINEL RESUMO -->
+  <section class="card">
+    <h2>Resumo Operacional</h2>
+    <div id="summary-box" class="info-box">
+      Carregando resumo...
+    </div>
+  </section>
+
+  <!-- EVENTOS RECEBIDOS -->
+  <section class="card">
+    <div class="section-header">
+      <h2>Eventos Recebidos</h2>
+      <button type="button" id="load-btn" class="btn-primary btn-sm">Carregar dados</button>
+    </div>
+    <div id="events-status" class="info-box">Aguardando eventos...</div>
+    <ul id="events-list" class="item-list"></ul>
+  </section>
+
+  <!-- DEMANDAS CADASTRADAS -->
+  <section class="card">
+    <h2>Demandas cadastradas</h2>
+    <div id="demands-status" class="info-box">Carregando demandas...</div>
+    <ul id="demands-list" class="item-list"></ul>
+  </section>
+
+  <footer class="page-footer">
+    ETAPA 3 - Culminância / Produto Final • Monitor de Equipamentos & Infraestrutura
   </footer>
 </div>
+
 <script src="app.js"></script>
 </body>
 </html>

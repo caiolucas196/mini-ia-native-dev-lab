@@ -24,6 +24,17 @@ def init_db():
             )
             """
         )
+        connection.execute(
+            """
+            CREATE TABLE IF NOT EXISTS events (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                source TEXT NOT NULL,
+                type TEXT NOT NULL,
+                value TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            )
+            """
+        )
         count = connection.execute("SELECT COUNT(*) FROM demands").fetchone()[0]
         if count == 0:
             connection.executemany(
@@ -33,28 +44,28 @@ def init_db():
                 """,
                 [
                     (
-                        "Organizar evento comunitário",
-                        "Comunidade",
-                        "Planejar local, divulgação e equipe de apoio",
+                        "Verificar temperatura elevada no Rack B2",
+                        "Servidor",
+                        "Inspecionar sensores térmicos e fluxo de ventilação dos servidores",
                         "pendente",
-                        "Marina",
-                        "2026-04-11",
+                        "Equipe Infra",
+                        "2026-11-29",
                     ),
                     (
-                        "Cadastrar voluntários",
-                        "ONG",
-                        "Registrar nome, contato e área de interesse",
+                        "Substituir switch de acesso do 2º andar",
+                        "Rede",
+                        "Trocar switch com perda de pacotes nas portas de uplink",
                         "em andamento",
                         "Carlos",
-                        "2026-04-11",
+                        "2026-11-29",
                     ),
                     (
-                        "Atualizar agenda escolar",
-                        "Educação",
-                        "Publicar calendário com atividades do mês",
+                        "Revisão preventiva do nobreak principal",
+                        "Energia",
+                        "Testar autonomia das baterias e registrar carga atual",
                         "concluída",
-                        "Luciana",
-                        "2026-04-11",
+                        "Marina",
+                        "2026-11-29",
                     ),
                 ],
             )
@@ -134,3 +145,34 @@ def get_summary():
             "in_progress": in_progress,
             "done": done,
         }
+
+def create_event(source: str, type: str, value: str, created_at: str) -> dict:
+    with get_connection() as connection:
+        cursor = connection.execute(
+            """
+            INSERT INTO events (source, type, value, created_at)
+            VALUES (?, ?, ?, ?)
+            """,
+            (source, type, value, created_at),
+        )
+        connection.commit()
+        row = connection.execute(
+            """
+            SELECT id, source, type, value, created_at
+            FROM events
+            WHERE id = ?
+            """,
+            (cursor.lastrowid,),
+        ).fetchone()
+        return dict(row)
+
+def list_events() -> list[dict]:
+    with get_connection() as connection:
+        rows = connection.execute(
+            """
+            SELECT id, source, type, value, created_at
+            FROM events
+            ORDER BY id DESC
+            """
+        ).fetchall()
+        return [dict(row) for row in rows]
